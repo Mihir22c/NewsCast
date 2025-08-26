@@ -77,3 +77,4 @@ yarn-error.log
 
 # From Project (Global)
 nativewind-env.d.ts
+.env

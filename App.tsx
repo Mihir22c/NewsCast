@@ -4,13 +4,17 @@ import {
   SafeAreaProvider,
   SafeAreaView
 } from 'react-native-safe-area-context';
+import { Routes } from './src/routes';
+import { vars } from 'nativewind'
+
+const userTheme = vars({
+  '--color-values': '0 255 0',
+  '--color-rgb': 'rgb(0 0 255)'
+});
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
       <AppContent />
     </SafeAreaProvider>
   );
@@ -19,18 +23,10 @@ function App() {
 function AppContent() {
 
   return (
-    <SafeAreaView className="flex-1 items-center justify-center bg-white">
-      <Text className="text-xl font-bold text-blue-600">
-        Welcome to Nativewind!
-      </Text>
-    </SafeAreaView>
+    <View style={userTheme} className="flex-1 bg-primary">
+      <Routes />
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
