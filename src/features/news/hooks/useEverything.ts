@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchTopHeadlines } from "../../../core/api/newsAPI";
+import { EverythingParams, fetchEverything, fetchTopHeadlines } from "../../../core/api/newsAPI";
 import { NewsResponse } from "../model/article";
 
-export function useNewsFeed(category: string) {
+export function useEverything(params: EverythingParams) {
     return useQuery<NewsResponse, Error>({
-        queryKey: ["news", category],
-        queryFn: () => fetchTopHeadlines(category),
+        queryKey: ["everything", params],
+        queryFn: () => fetchEverything(params),
         staleTime: 1000 * 60 * 5, // cache 5 mins
         retry: 2, // retry failed requests
     });

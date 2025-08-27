@@ -10,7 +10,9 @@ export interface Article {
 }
 
 export interface NewsResponse {
-    status: string;
-    totalResults: number;
-    articles: Article[];
+    status: "ok" | "error";
+    totalResults?: number;
+    articles?: Article[];
+    code?: string;        // on error
+    message?: string;     // on error
 }

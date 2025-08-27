@@ -9,6 +9,8 @@ import { vars } from 'nativewind'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Provider as ReduxProvider } from 'react-redux';
 import { store } from './src/core/store';
+import Tts from 'react-native-tts';
+import { useEffect } from 'react';
 
 function App() {
   const qc = new QueryClient();

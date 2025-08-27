@@ -1,5 +1,6 @@
 import axios, { AxiosError, AxiosInstance } from "axios";
 import { ENV } from "../../config/env";
+import qs from "qs";
 
 const api: AxiosInstance = axios.create({
     baseURL: ENV.NEWS_API_BASE_URL,
@@ -7,6 +8,8 @@ const api: AxiosInstance = axios.create({
     headers: {
         "Content-Type": "application/json",
     },
+    paramsSerializer: (params) =>
+        qs.stringify(params, { arrayFormat: "repeat", skipNulls: true }),
 });
 
 // Request Interceptor (adds API key)
