@@ -6,16 +6,19 @@ import {
 } from 'react-native-safe-area-context';
 import { Routes } from './src/routes';
 import { vars } from 'nativewind'
-
-const userTheme = vars({
-  '--color-values': '0 255 0',
-  '--color-rgb': 'rgb(0 0 255)'
-});
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Provider as ReduxProvider } from 'react-redux';
+import { store } from './src/core/store';
 
 function App() {
+  const qc = new QueryClient();
   return (
     <SafeAreaProvider>
-      <AppContent />
+      <ReduxProvider store={store}>
+        <QueryClientProvider client={qc}>
+          <AppContent />
+        </QueryClientProvider>
+      </ReduxProvider>
     </SafeAreaProvider>
   );
 }
@@ -23,9 +26,9 @@ function App() {
 function AppContent() {
 
   return (
-    <View style={userTheme} className="flex-1 bg-primary">
+    <>
       <Routes />
-    </View>
+    </>
   );
 }
 

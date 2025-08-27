@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchTopHeadlines } from "../../../core/api/newsApi";
+import { fetchTopHeadlines } from "../../../core/api/newsAPI";
 import { NewsResponse } from "../model/article";
 
 export function useNewsFeed(category: string) {

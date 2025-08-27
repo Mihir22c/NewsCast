@@ -9,13 +9,5 @@ module.exports = {
     },
     extend: {},
   },
-  plugins: [
-    ({ addBase }) =>
-      addBase({
-        ":root": {
-          "--color-values": "255 0 0",
-          "--color-rgb": "rgb(255 0 0)",
-        },
-      }),
-  ],
+  plugins: [],
 }
