@@ -35,13 +35,19 @@ export async function initTts(opts?: { rate?: number; pitch?: number; lang?: str
     Tts.addEventListener('tts-cancel', () => { });
 }
 
-export async function speakArticle(params: { title: string; description?: string | null }) {
+export async function speakArticle(params: { title: string; description?: string | null }, lang: string) {
     const text = (params.description?.trim()?.length ? params.description : params.title).trim();
     if (!text) return;
-    Tts.speak(text);
 
     // stop any ongoing speech, then speak
-    await Tts.stop();
+    // await Tts.stop();
+
+    try {
+        await Tts.setDefaultLanguage(lang);
+    } catch (error) {
+        await Tts.setDefaultLanguage("en-US"); // fallback
+    }
+
     await Tts.speak(text);
 }
 

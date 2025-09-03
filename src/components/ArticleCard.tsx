@@ -13,19 +13,19 @@ type Props = {
 };
 
 export default function ArticleCard({ article }: Props) {
-    console.log('article', article);
 
     const nav = useNavigation();
+    console.log('nav', nav);
 
     const onPress = useCallback(async () => {
 
         // await initTts({ lang: 'de-DE' }); // or 'en-US' based on your UI setting
-        await initTts({ lang: 'de-DE' }); // or 'en-US' based on your UI setting
+        // await initTts({ lang: 'de-DE' }); // or 'en-US' based on your UI setting
         // Speak only when user taps the article:
-        await speakArticle({ title: article.title, description: article.description });
+        // await speakArticle({ title: article.title, description: article.description });
 
         // (optional) then navigate to detail
-        // nav.navigate('ArticleDetails', { article });
+        nav.navigate('InShortsFeed');
     }, [article, nav]);
 
     return (
